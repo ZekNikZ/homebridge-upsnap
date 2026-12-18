@@ -45,6 +45,6 @@ npm only lets you set up trusted publishing for a package that already exists, s
 - [x] Publish and approve the first release (0.1.0, staged by npm and approved by hand).
 - [x] On npmjs.com, open the package's *Settings → Trusted publishing* and add GitHub Actions with repository `ZekNikZ/homebridge-upsnap` and workflow `publish.yml`.
 - [x] Delete the repository secret `NPM_TOKEN`.
-- [ ] Revoke the token on npmjs.com (*Access Tokens*).
+- [x] Revoke the token on npmjs.com (*Access Tokens*).
 
 Later releases log in through OIDC with no stored secret, and get provenance attestations because the repository is public.
