@@ -57,9 +57,6 @@ jobs:
 
       - name: Publish
         env:
-          # Only needed until trusted publishing is set up for the package on npmjs.com
-          # (the very first publish). Leave the secret unset afterwards.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           DIST_TAG: ${{ github.event.release.prerelease && 'beta' || 'latest' }}
         # --ignore-scripts: the CI job already linted and tested this commit
         run: npm publish --access public --tag "$DIST_TAG" --ignore-scripts

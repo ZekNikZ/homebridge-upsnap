@@ -2,6 +2,8 @@
 
 # homebridge-upsnap
 
+[![CI](https://github.com/ZekNikZ/homebridge-upsnap/actions/workflows/ci.yml/badge.svg)](https://github.com/ZekNikZ/homebridge-upsnap/actions/workflows/ci.yml)
+
 A [Homebridge](https://homebridge.io) plugin that brings the devices from your [UpSnap](https://github.com/seriousm4x/UpSnap) Wake-on-LAN dashboard into Apple Home.
 
 Each UpSnap device appears as a switch:
