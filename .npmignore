@@ -137,3 +137,6 @@ test/
 # test tsconfig
 tsconfig.test.json
 test
+
+# maintainer docs
+SETUP.md

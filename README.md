@@ -20,7 +20,8 @@ The device list comes from UpSnap, so new, renamed and deleted devices show up i
 ## Setup
 
 1. **Create an UpSnap user for Homebridge.** In UpSnap, go to *Users*, add a user (for example `homebridge`), and give it **Read** and **Power** permission on the devices you want in HomeKit. You can use an admin (superuser) account instead, but a limited user is safer.
-2. **Install the plugin** and configure it in the Homebridge UI, or add this to `config.json`:
+2. **Install the plugin.** In the Homebridge UI, open *Plugins*, search for `homebridge-upsnap` and install it. Without the UI, run `npm install -g homebridge-upsnap`.
+3. **Configure it** in the plugin's settings in the Homebridge UI, or add this to `config.json`:
 
 ```json
 {
@@ -57,35 +58,9 @@ The device list comes from UpSnap, so new, renamed and deleted devices show up i
 - **If UpSnap is unreachable**, the switches show *No Response* and come back on their own. The accessories are kept, so your rooms and automations survive an outage.
 - **Keep UpSnap on your LAN.** Access to UpSnap's API can amount to shell access on your network. HomeKit remote access goes through your home hub, so UpSnap never needs to be exposed.
 
-## Development
+## Problems and ideas
 
-```sh
-npm install
-npm test             # build, type-check the tests, run unit + fake-server tests
-npm run lint
-npm run fake-upsnap  # a fake UpSnap on http://127.0.0.1:8090 (login homebridge / secret)
-npm run watch        # rebuild and run Homebridge with test/hbConfig on every change
-```
-
-For `npm run watch`, put a `config.json` in `test/hbConfig/` (git-ignored) pointing at the fake UpSnap or your real one.
-
-## Releasing
-
-CI (`.github/workflows/ci.yml`) lints and tests every push and pull request on Node 22, 24 and 26.
-
-To publish to npm:
-
-1. Bump the version: `npm version patch` (or `minor` / `major`, or `prerelease --preid beta`), then `git push --follow-tags`.
-2. Create a GitHub release for that tag, for example `gh release create v0.1.1 --generate-notes`. Mark it as a pre-release to publish under the `beta` dist-tag instead of `latest`.
-
-Publishing the release runs `.github/workflows/publish.yml`. It runs CI again, checks that the tag matches `package.json`, and runs `npm publish`.
-
-**One-time npm setup.** npm only lets you configure trusted publishing for a package that already exists, so the first release needs a token:
-
-1. On npmjs.com, create a granular access token with read and write access to packages and "bypass 2FA" enabled. Save it as the repository secret `NPM_TOKEN` (`gh secret set NPM_TOKEN`).
-2. Publish the first release.
-3. On npmjs.com, open the package's *Settings → Trusted publishing* and add GitHub Actions with repository `ZekNikZ/homebridge-upsnap` and workflow `publish.yml`.
-4. Delete the `NPM_TOKEN` secret and the token. Later releases log in through OIDC, so no stored secret is needed. npm only adds provenance attestations while the repository is public.
+Open an issue at [github.com/ZekNikZ/homebridge-upsnap/issues](https://github.com/ZekNikZ/homebridge-upsnap/issues). Include your Homebridge log with debug mode on, if you can.
 
 ## License
 
