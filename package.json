@@ -3,7 +3,6 @@
   "displayName": "UpSnap",
   "type": "module",
   "version": "0.1.0",
-  "private": true,
   "description": "Expose UpSnap devices to HomeKit: see whether they are on and wake them with Wake-on-LAN.",
   "license": "Apache-2.0",
   "homepage": "https://github.com/ZekNikZ/homebridge-upsnap#readme",

@@ -68,3 +68,21 @@ npm run watch        # rebuild and run Homebridge with test/hbConfig on every ch
 ```
 
 For `npm run watch`, put a `config.json` in `test/hbConfig/` (git-ignored) pointing at the fake UpSnap or your real one.
+
+## Releasing
+
+CI (`.github/workflows/ci.yml`) lints and tests every push and pull request on Node 22, 24 and 26.
+
+To publish to npm:
+
+1. Bump the version: `npm version patch` (or `minor` / `major`, or `prerelease --preid beta`), then `git push --follow-tags`.
+2. Create a GitHub release for that tag, for example `gh release create v0.1.1 --generate-notes`. Mark it as a pre-release to publish under the `beta` dist-tag instead of `latest`.
+
+Publishing the release runs `.github/workflows/publish.yml`. It runs CI again, checks that the tag matches `package.json`, and runs `npm publish`.
+
+**One-time npm setup.** npm only lets you configure trusted publishing for a package that already exists, so the first release needs a token:
+
+1. On npmjs.com, create a granular access token with read and write access to packages and "bypass 2FA" enabled. Save it as the repository secret `NPM_TOKEN` (`gh secret set NPM_TOKEN`).
+2. Publish the first release.
+3. On npmjs.com, open the package's *Settings → Trusted publishing* and add GitHub Actions with repository `ZekNikZ/homebridge-upsnap` and workflow `publish.yml`.
+4. Delete the `NPM_TOKEN` secret and the token. Later releases log in through OIDC, so no stored secret is needed. npm only adds provenance attestations while the repository is public.
