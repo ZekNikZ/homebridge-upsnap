@@ -86,3 +86,7 @@ Publishing the release runs `.github/workflows/publish.yml`. It runs CI again, c
 2. Publish the first release.
 3. On npmjs.com, open the package's *Settings → Trusted publishing* and add GitHub Actions with repository `ZekNikZ/homebridge-upsnap` and workflow `publish.yml`.
 4. Delete the `NPM_TOKEN` secret and the token. Later releases log in through OIDC, so no stored secret is needed. npm only adds provenance attestations while the repository is public.
+
+## License
+
+[Apache-2.0](LICENSE)
