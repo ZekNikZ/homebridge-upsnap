@@ -1,0 +1,46 @@
+{
+  "name": "homebridge-upsnap",
+  "displayName": "UpSnap",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Expose UpSnap devices to HomeKit: see whether they are on and wake them with Wake-on-LAN.",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/ZekNikZ/homebridge-upsnap#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZekNikZ/homebridge-upsnap.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ZekNikZ/homebridge-upsnap/issues"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "upsnap",
+    "wake-on-lan",
+    "wol"
+  ],
+  "main": "dist/index.js",
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || ^26.0.0",
+    "homebridge": "^1.8.0 || ^2.0.0"
+  },
+  "scripts": {
+    "build": "rimraf ./dist && tsc",
+    "lint": "eslint . --max-warnings=0",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test test/*.test.ts",
+    "fake-upsnap": "node test/fakeUpsnap.ts",
+    "prepublishOnly": "npm run lint && npm test",
+    "watch": "npm run build && nodemon"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.0.0",
+    "eslint": "^10.17.0",
+    "homebridge": "^2.5.1",
+    "nodemon": "^3.1.14",
+    "rimraf": "^6.1.5",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0"
+  }
+}

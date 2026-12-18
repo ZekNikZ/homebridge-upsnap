@@ -1,0 +1,103 @@
+{
+  "pluginAlias": "UpSnap",
+  "pluginType": "platform",
+  "singular": true,
+  "strictValidation": false,
+  "headerDisplay": "Shows each [UpSnap](https://github.com/seriousm4x/UpSnap) device as a switch: on when UpSnap sees the device online; turning it on sends Wake-on-LAN. Create an UpSnap user with **read** and **power** permission on the devices you want in HomeKit.",
+  "schema": {
+    "type": "object",
+    "required": ["url", "username", "password"],
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "default": "UpSnap"
+      },
+      "url": {
+        "title": "UpSnap URL",
+        "type": "string",
+        "format": "uri",
+        "placeholder": "http://192.168.1.10:8090",
+        "description": "The address you open UpSnap at, reachable from the Homebridge host."
+      },
+      "username": {
+        "title": "Username or email",
+        "type": "string"
+      },
+      "password": {
+        "title": "Password",
+        "type": "string"
+      },
+      "accountType": {
+        "title": "Account type",
+        "type": "string",
+        "default": "user",
+        "oneOf": [
+          { "title": "UpSnap user (recommended)", "enum": ["user"] },
+          { "title": "Superuser (admin)", "enum": ["superuser"] }
+        ]
+      },
+      "offAction": {
+        "title": "Turning a switch off",
+        "type": "string",
+        "default": "shutdown",
+        "oneOf": [
+          { "title": "Run the device's shutdown command in UpSnap", "enum": ["shutdown"] },
+          { "title": "Send the device to sleep with sleep-on-lan", "enum": ["sleep"] },
+          { "title": "Do nothing (switch flips back on)", "enum": ["none"] }
+        ],
+        "description": "Devices without the chosen method set up in UpSnap cannot be turned off from HomeKit."
+      },
+      "realtime": {
+        "title": "Use UpSnap's realtime updates",
+        "type": "boolean",
+        "default": true,
+        "description": "Pushes status changes to HomeKit at once, and keeps UpSnap pinging devices when its \"lazy ping\" setting is on."
+      },
+      "pollInterval": {
+        "title": "Refresh interval (seconds)",
+        "type": "integer",
+        "default": 30,
+        "minimum": 5,
+        "description": "How often to reload the full device list as a fallback to realtime updates."
+      },
+      "requestTimeout": {
+        "title": "Request timeout (seconds)",
+        "type": "integer",
+        "default": 10,
+        "minimum": 1
+      },
+      "includeDevices": {
+        "title": "Only these devices",
+        "type": "array",
+        "description": "Device names or ids. Leave empty to show every device the account can read.",
+        "items": { "type": "string" }
+      },
+      "excludeDevices": {
+        "title": "Hide these devices",
+        "type": "array",
+        "description": "Device names or ids.",
+        "items": { "type": "string" }
+      }
+    }
+  },
+  "layout": [
+    "name",
+    "url",
+    { "type": "flex", "flex-flow": "row wrap", "items": ["username", { "key": "password", "type": "password" }] },
+    "accountType",
+    "offAction",
+    {
+      "type": "fieldset",
+      "title": "Advanced",
+      "expandable": true,
+      "items": [
+        "realtime",
+        "pollInterval",
+        "requestTimeout",
+        { "key": "includeDevices", "type": "array", "items": [{ "key": "includeDevices[]", "placeholder": "Gaming PC" }] },
+        { "key": "excludeDevices", "type": "array", "items": [{ "key": "excludeDevices[]", "placeholder": "NAS" }] }
+      ]
+    }
+  ]
+}
