@@ -168,8 +168,8 @@ describe('DeviceRealtime against a fake UpSnap', () => {
 
     try {
       realtime.start();
-      await until(() => fake.realtimeSubscribers() === 1);
-      assert.equal(connects, 1);
+      // the server records the subscription before its reply reaches the client, so wait for both
+      await until(() => fake.realtimeSubscribers() === 1 && connects === 1);
 
       await client.wake('pc1');
       await until(() => events.some((e) => e.record.status === 'online'));
